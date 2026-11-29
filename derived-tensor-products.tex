@@ -42,32 +42,47 @@
 
 Adjoint functors are a generalization of the concept of ``inverse functions," where $f\circ g=1_Y$ implies $f$ is $g$'s left-inverse and $g\circ f=1_X$ implies $g$ is $f$'s. Similarly, for functors $F:\mathcal{C}_1\to\mathcal{C}_2$ and $G:\mathcal{C}_2\to\mathcal{C}_1$, we say $F,G$ are left and right \emph{adjoints} if for all $X\in\mathcal{C}_1,Y\in\mathcal{C}_2$,
 \begin{align*}
-    \Phi_{X,Y}:\Hom_{\mathcal{C}_2}(F(X),Y)
-        \xrightarrow{\sim}\Hom_{\mathcal{C}_1}(X,G(Y)).
+    \Hom_{\mathcal{C}_2}(F(X),Y)
+        \cong \Hom_{\mathcal{C}_1}(X,G(Y)).
 \end{align*}
-These are bijections of sets, \emph{natural in both $X$ and $Y$}.
-Explicitly, for $a:X'\to X$, $b:Y\to Y'$, and $h:F(X)\to Y$,
-\begin{align*}
-    \Phi_{X',Y'}\bigl(b\circ h\circ F(a)\bigr)
-        =G(b)\circ\Phi_{X,Y}(h)\circ a.
-\end{align*}
-
 \begin{example}[Free groups]
     
 \end{example}
 \subsection{Tensor product as an adjoint functor}
-\begin{example}[The tensor-Hom adjunction]
+\begin{proposition}
 There is an isomorphism 
 \begin{align*}
-    \Hom(M\otimes N, P)\cong \Hom(M,\Hom(N,P))
+    \Hom_A(M\otimes N, P)\cong \Hom_A(M,\Hom(N,P))
 \end{align*}
+\end{proposition}
 \begin{proof}
-    
+    Consider the set $S$ of $A$-bilinear mappings $f:M\times N\to P$. By the universal property of tensor products, $S\cong \Hom_A(M\otimes N,P)$. For the other direction, notice $f\in S$ naturally induces the $A$-linear mapping $y\mapsto f(x,y)$, which resides in $\mathrm{Hom}(N,P)$. Thus, any homomorphism $\phi:M\to \mathrm{Hom}(N,P)$ defines an $A$-bilinear mapping $(x,y)\mapsto \phi(x)(y)$, meaning $S\cong \mathrm{Hom}_A(M,\Hom_A(N,P))$, thereby proving the above proposition.
 \end{proof}
-    
-\end{example}
-\subsection{Tensor products lose left-exactness}
+We define functors $F(M)=M\otimes N$ and $G(P)=\Hom(N,P)$. Then, the above proposition can be written as 
+\begin{align*}
+    \Hom_A(F(M),P)\cong \Hom_A(M,G(P))
+\end{align*}
+establishing that $-\otimes N$ and $\Hom(N,-)$ are left and right adjoints, respectively.
+\subsection{Tensor products and exactness}
 
+Tensor products preserve right-exactness.
+\begin{proposition}
+    Let 
+    \begin{align*}
+        M'\xrightarrow{f}M\xrightarrow{g}M''\xrightarrow{} 0
+    \end{align*}
+    be an exact sequence. Then, the sequence 
+    \begin{align*}
+        M'\otimes N \xrightarrow{f\otimes 1}M\otimes N \xrightarrow{g\otimes 1}M''\otimes N \xrightarrow{} 0
+    \end{align*}
+    is exact.
+\end{proposition}
+
+\begin{proof}
+    Denote the given exact sequence as $E$ and define an $A$-module $P$. Since $E$ is exact, $\Hom_A(E,\Hom_A(N,P))$ is exact. By the tensor-$\Hom$ isomorphism, this means $\Hom_A(E\otimes N,P)$ is exact. Then, $E\otimes N$ is exact.
+\end{proof}
+
+Tensor products lose left-exactness, however.
 \begin{example}
     Consider the short exact sequence 
     \begin{align*}
@@ -115,3 +130,4 @@ To answer this, we'll first need some definitions.
 
 \subsection{Independece of the free resolution}
 \end{document}
+
