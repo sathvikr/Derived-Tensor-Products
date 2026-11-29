@@ -77,10 +77,32 @@ There is an isomorphism
 
 \section{Derived tensor product construction}
 \subsection{Quick Crash Course on Homological Algebra}
-Chain complexes are are exact sequences 
+A chain complex $(C_*, d)$ of abelian groups is a sequence of abelian groups
 $$
-\dots C_n \to 
+\dots C_n \xrightarrow{d_n} C_{n-1} \xrightarrow{d_{n-1}} C_{n-2} \xrightarrow{d_{n-2}} \dots 
 $$
+such that $d_i \circ d_{i+1} = 0$ for all $i$ (the $d_i$ are called boundary maps). Since this gives $\ker d_i \supseteq \im d_{i+1}$, it is natural to ask whether the reverse inclusion holds, i.e.\ whether
+the sequence is exact. We define the Homology groups $H_i(C)$ to capture the failure of of $C_*$ to be $$H_i((C,d)) \equiv \frac{{\ker d_i}}{\im d_{i+1}}$$ (\textbf{insert some simple examples later}).
+
+Given any commutative ring $R$ and an $R-$module $M$, a free resolution is an exact sequence 
+$$
+\cdots \xrightarrow{d_3} F_2 \xrightarrow{d_2} F_1 \xrightarrow{d_1} F_0 \xrightarrow{\varepsilon} M \longrightarrow 0
+$$
+where each $F_i$ is a free $R$-module.
+
+\begin{lemma}
+    Every $R$-module $M$ has a free resolution.
+\end{lemma}
+\begin{proof}
+    Since every $R$-module $N$ is a quotient of a free modulen $F_0$ first begin with the sequence $F_0 \xrightarrow{\epsilon} M \to 0$, then inductively let $K_0 = \ker \varepsilon$. Given $K_n$, pick a free module $F_{n+1}$ with a surjection $\pi_{n+1} : F_{n+1} \to K_n$, and let
+    \[
+        d_{n+1} : F_{n+1} \xrightarrow{\pi_{n+1}} K_n \hookrightarrow F_n,
+    \]
+    then set $K_{n+1} = \ker d_{n+1}$, so the sequence is cleary exact.
+\textbf{Maybe some simple examples}
+
+\end{proof}
+\subsection{Derived Tensor Product Defintion}
 
 \section{Derived categories}
 
